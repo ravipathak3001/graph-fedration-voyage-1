@@ -1,5 +1,4 @@
 const { ApolloServer } = require('apollo-server');
-const { buildSubgraphSchema } = require('@apollo/subgraph');
 const { readFileSync } = require('fs');
 const { parse } = require('graphql');
 
@@ -8,7 +7,8 @@ const resolvers = require('./resolvers');
 const LocationsAPI = require('./datasources/LocationsApi');
 
 const server = new ApolloServer({
-  schema: buildSubgraphSchema([{ typeDefs: parse(typeDefs), resolvers }]),
+  typeDefs: parse(typeDefs),
+  resolvers,
   dataSources: () => {
     return {
       locationsAPI: new LocationsAPI(),
@@ -17,8 +17,7 @@ const server = new ApolloServer({
 });
 
 const port = 4001;
-const subgraphName = 'locations';
 
 server.listen({ port }).then(({ url }) => {
-  console.log(`🚀 Subgraph ${subgraphName} running at ${url}`);
+  console.log(`🚀 Server running at ${url}`);
 });

@@ -1,5 +1,5 @@
 {
-  "name": "location-reviews",
+  "name": "reviews",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -10,7 +10,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@apollo/subgraph": "^0.1.2",
     "apollo-server": "^3.4.0",
     "fs": "0.0.1-security",
     "graphql": "^15.6.1",

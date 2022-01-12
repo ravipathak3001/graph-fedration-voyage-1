@@ -2,14 +2,6 @@ type Mutation {
   submitReview(review: ReviewInput): SubmitReviewResponse
 }
 
-extend type Location @key(fields: "id") {
-  id: ID! @external
-  "The calculated overall rating based on all reviews"
-  overallRating: Float
-  "All submitted reviews about this location"
-  reviews: [Review]!
-}
-
 type Review {
   id: ID!
   "Written text"
